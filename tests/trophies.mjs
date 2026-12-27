@@ -1,4 +1,8 @@
 import assert from 'node:assert'; import { Chess } from 'chess.js'; import { inGame, add, emptyState, merge, TROPHIES } from '../src/trophies.js'; import { chesscomGame, lichessGame } from '../src/history.js';
+import { gameAddress } from '../src/address.js';
+for (const a of ['abcdEFG1', 'lichess.org/abcdEFG1', 'https://lichess.org/abcdEFG1/black', 'https://lichess.org/game/abcdEFG1/black#83', 'https://lichess.org/game/abcdEFG1xyz9', 'https://lichess.org/game/abcdEFG1?x=1']) assert.equal(gameAddress(a)?.id, 'abcdEFG1', a);
+assert.equal(gameAddress('https://lichess.org/game/abcdEFG1/black#83').color, 'black');
+for (const a of ['https://lichess.org/', 'https://lichess.org/study/abcdEFG1', 'https://lichess.org/game/export/abcdEFG1', 'https://lichess.org/@/somebody', 'https://www.chess.com/game/abcdEFG1']) assert.equal(gameAddress(a), null, a);
 const G = (moves, o = {}) => { moves = moves.split(' '); return { id: 'x', at: Date.now(), speed: 'blitz', color: moves.length % 2 ? 'w' : 'b', score: 1, end: 'mate', against: 'y', rating: 1500, theirs: 1500, left: 50, moves, ...o }; };
 const has = (m, id, o) => { const r = inGame(G(m, o), Chess); assert.ok(r.includes(id), id + ' missing, got ' + r); return r; };
 const not = (m, id, o) => assert.ok(!inGame(G(m, o), Chess).includes(id), id);

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Boss Fight: your chess games as battles, for Lichess",
   "short_name": "Boss Fight",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Your finished chess game as a boss fight: a cartoon for every capture, a full stadium, and trophies for your rarest feats.",
   "permissions": [
     "storage"

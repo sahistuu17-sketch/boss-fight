@@ -1,3 +1,4 @@
+import { gameAddress } from './address.js';
 import { load, replay, locate, draw, layout, cues, showTime } from './fight.js';
 import { band, open } from './band.js';
 import { recentLichess, recentChesscom, lichessById } from './recent.js';
@@ -150,8 +151,8 @@ $('form').addEventListener('submit', async e => {
 });
 $('accounts').addEventListener('click', () => welcome());
 async function byAddress(text, color) {
-  const id = text.match(/(?:^|lichess\.org\/)([a-zA-Z0-9]{8})(?:[a-zA-Z0-9]{4})?(?:\/(white|black))?(?:[?#].*)?$/); if (!id) throw new Error('That is not the address of a Lichess game.');
-  await enter(await lichessById(id[1], [accounts.lichess, me].filter(Boolean), color || id[2]));
+  const at = gameAddress(text); if (!at) throw new Error('That is not the address of a Lichess game.');
+  await enter(await lichessById(at.id, [accounts.lichess, me].filter(Boolean), color || at.color));
 }
 $('link').addEventListener('submit', async e => { e.preventDefault(); $('note').textContent = 'Fetching the game.'; try { await byAddress($('address').value.trim()); } catch (err) { $('note').textContent = err.message; } });
 

@@ -3,13 +3,14 @@ import { Chess } from 'chess.js';
 import { TROPHIES, add } from './trophies.js';
 import { lichessGame } from './history.js';
 import { FOUND, SAMPLE } from './rarity.js';
+import { gameAddress } from './address.js';
 
 // Runs only once a game is over. While a game is in progress this script does nothing.
 const FINISHED = '.result-wrap, .game__meta .status';
 let done = false;
 
 async function afterGame() {
-  const id = location.pathname.match(/^\/([a-zA-Z0-9]{8})([a-zA-Z0-9]{4}|\/(white|black))?$/)?.[1];
+  const id = gameAddress(location.href)?.id;
   if (done || !id || !document.querySelector(FINISHED)) return;
   done = true;
   const { accounts = {}, me, states = {} } = await chrome.storage.local.get(['accounts', 'me', 'states']);
@@ -58,10 +59,10 @@ function trophy(raw, names, state, states) {
 
 // Under a finished game: a button that plays it as a fight. Nothing is read before it is pressed.
 function offerFight() {
-  const at = location.pathname.match(/^\/([a-zA-Z0-9]{8})(?:[a-zA-Z0-9]{4})?(?:\/(white|black))?$/), old = document.getElementById('dv-fight'), id = at?.[1];
+  const { id, color } = gameAddress(location.href) || {}, old = document.getElementById('dv-fight');
   if (!id || !document.querySelector(FINISHED)) return old?.remove();
   if (old) return;
-  const b = link('Boss fight', () => openApp({ fightGame: { id, color: at[2] || (document.querySelector('.cg-wrap.orientation-black') ? 'black' : 'white') } }, 'fight'));
+  const b = link('Boss fight', () => openApp({ fightGame: { id, color: color || (document.querySelector('.cg-wrap.orientation-black') ? 'black' : 'white') } }, 'fight'));
   b.id = 'dv-fight'; b.title = 'Watch this game as a boss fight';
   document.body.append(b);
 }

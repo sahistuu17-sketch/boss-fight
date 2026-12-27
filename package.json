@@ -1,6 +1,6 @@
 {
   "name": "boss-fight",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "private": true,
   "license": "MIT",
   "description": "Browser extension: your finished chess games as cartoon boss fights",
