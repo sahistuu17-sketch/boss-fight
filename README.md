@@ -30,4 +30,15 @@ Open `chrome://extensions`, turn on Developer mode, choose "Load unpacked" and p
 The `e2e-*` tests and `tools/fight-look.mjs` read real games from a `data/` folder that is not in this repository,
 and the tests also need a local certificate at `/tmp/k.pem` and `/tmp/c.pem`.
 
-Third-party material and licences: `static/THIRD_PARTY.txt`.
+## Make it better
+
+Forks and pull requests are welcome. A new cartoon is a good place to start: add a scene to `SCENES` in `src/toon.js`,
+say in `OWN` or `ANY` which pieces can play it, and look at it with `node tools/scenes.mjs` after a build.
+Two rules: nothing that helps during a live game, and no blood.
+
+## Licence
+
+The code, drawings and sounds made for Boss Fight are under the [MIT licence](LICENSE). The chess pieces, the font, chess.js
+and the sound font keep their own licences and credits, listed in [static/THIRD_PARTY.txt](static/THIRD_PARTY.txt).
+
+[Privacy policy](PRIVACY.md). Not affiliated with Lichess or Chess.com.
