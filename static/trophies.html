@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trophy Room</title>
+<link rel="stylesheet" href="trophies.css">
+<section id="start" hidden>
+  <canvas id="hero" aria-hidden="true"></canvas>
+  <div id="pitch">
+    <h1>You have done rare things over the board.</h1>
+    <p>Trophy Room reads every game you have ever finished and finds them.</p>
+    <form id="form">
+      <label>Chess.com username<input id="chesscom" autocomplete="off" spellcheck="false" pattern="[A-Za-z0-9_\-]{2,30}"></label>
+      <label>Lichess username<input id="lichess" autocomplete="off" spellcheck="false" pattern="[A-Za-z0-9_\-]{2,30}"></label>
+      <button class="main">Open my trophy room</button>
+    </form>
+    <p id="problem" role="alert"></p>
+    <p class="fine">One username is enough. Your games stay in this browser.</p>
+  </div>
+</section>
+
+<section id="reading" hidden>
+  <p id="year"></p>
+  <p id="count" role="status"></p>
+  <div id="bar"><i></i></div>
+  <ul id="drops" aria-live="polite"></ul>
+</section>
+
+<main id="room" hidden>
+  <header>
+    <h1>Trophy Room</h1>
+    <nav><a href="fight.html">Fights</a><a aria-current="page">Trophies</a><button id="accounts">Accounts</button></nav>
+  </header>
+  <p id="note" role="status"></p>
+  <div id="top"><div><p id="score"></p><p id="life"></p></div><div class="do"><button id="replay" class="main">Play my rarest</button><button id="hunt"></button></div></div>
+  <div id="cases"></div>
+  <footer>Finished games only, all speeds, standard chess. <span id="basis"></span> Not affiliated with Lichess or Chess.com.</footer>
+</main>
+
+<dialog id="show">
+  <canvas id="stage"></canvas>
+  <div id="left"><button id="sound" aria-pressed="true">Sound on</button></div>
+  <button id="close" aria-label="Close">Close</button>
+  <div id="bottom">
+    <div id="which"></div>
+    <div class="do"><button id="picture">Save picture</button><button id="clip">Save clip</button><button id="again">Replay</button><a id="open" target="_blank" rel="noopener">See the game</a><button id="next" class="main">Next</button></div>
+  </div>
+</dialog>
+<script src="trophies.js"></script>
+</html>

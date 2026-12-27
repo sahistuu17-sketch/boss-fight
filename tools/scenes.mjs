@@ -1,0 +1,8 @@
+// node tools/scenes.mjs id:attacker:victim:side time ...   stills of a cartoon scene, for looking at
+import puppeteer from 'puppeteer-core'; import fs from 'fs'; import { build } from 'esbuild';
+const list = process.argv.slice(2), r = await build({ stdin: { contents: `import * as B from './src/toon.js'; window.B=B;`, resolveDir: '.' }, bundle: true, write: false, format: 'iife' }), f = fs.readFileSync(`dist/fonts/latin-600.woff2`).toString('base64');
+const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: true, args: ['--no-sandbox'] }), p = await b.newPage(); p.on('pageerror', e => console.log('ERR', e.message));
+await p.setContent(`<style>@font-face{font-family:Plex;font-weight:600;src:url(data:font/woff2;base64,${f})}</style><canvas></canvas>`); await p.addScriptTag({ content: r.outputFiles[0].text });
+const url = await p.evaluate(async list => { await document.fonts.load('600 40px Plex'); let id, a, v, s, z; const shots = []; for (const x of list) if (isNaN(+x)) [id, a, v, s = 'w', z = 0] = x.split(':'); else shots.push([id, a, v, s, +x, +z]);
+  const cols = 5, k = 400, c = document.querySelector('canvas'); c.width = cols * k; c.height = Math.ceil(shots.length / cols) * k; const x = c.getContext('2d'); shots.forEach(([id, a, v, s, t, z], i) => { x.setTransform(1, 0, 0, 1, 0, 0); x.translate(i % cols * k, Math.floor(i / cols) * k); x.scale((k - 4) / 1080, (k - 4) / 1080); B.scene(x, id, s, s === 'w' ? 'b' : 'w', t, a, v, z); }); return c.toDataURL('image/jpeg', .85); }, list);
+fs.writeFileSync('/tmp/s/m.jpg', Buffer.from(url.split(',')[1], 'base64')); await b.close();
