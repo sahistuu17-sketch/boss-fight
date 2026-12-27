@@ -20,7 +20,7 @@ The usernames and the trophies found in your games are saved in your browser's e
 
 ## Limited use
 
-The use of information received from Google APIs will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements. Data is used only to show your games and trophies.
+The use of this information follows the Chrome Web Store User Data Policy, including the Limited Use requirements. Data is used only to show your games and trophies.
 
 ## Questions
 
